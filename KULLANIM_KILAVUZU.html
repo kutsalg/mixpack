@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>MixPack Muhasebe – Kullanım Kılavuzu</title>
+<style>
+:root{--navy:#16304e;--acc:#1a64d6;--bg:#f4f6fa;--line:#d5dbe5;--ok:#14774a;--warn:#a85f00;--bad:#c42b2b}
+*{box-sizing:border-box}body{font:16px/1.6 "Segoe UI",Arial,sans-serif;color:#1b2432;margin:0;background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:28px 40px}header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.85}
+main{max-width:900px;margin:0 auto;padding:10px 40px 60px;background:#fff}
+h2{color:var(--navy);border-bottom:3px solid var(--acc);padding-bottom:6px;margin-top:42px}h3{color:var(--acc);margin-bottom:4px}
+nav ol{columns:2;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 14px 14px 36px}nav a{color:var(--acc);text-decoration:none}
+.box{border-left:5px solid var(--acc);background:#eaf2ff;padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.warn{border-color:var(--warn);background:#fff3d6}.bad{border-color:var(--bad);background:#fdeaea}.ok{border-color:var(--ok);background:#e3f5eb}
+kbd,.btn{display:inline-block;padding:1px 9px;border-radius:6px;font-size:14px;font-weight:600;border:1px solid #9aa7bb;background:#fff}
+.b1{background:var(--acc);color:#fff;border-color:var(--acc)}.b2{background:var(--ok);color:#fff;border-color:var(--ok)}.b3{background:var(--bad);color:#fff;border-color:var(--bad)}.b4{background:var(--warn);color:#fff;border-color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--bg)}
+code{background:#eef1f6;padding:1px 6px;border-radius:4px}ol li,ul li{margin:4px 0}
+@media print{body{background:#fff}header{background:#fff;color:#000;border-bottom:3px solid #000;padding:10px 0}main{padding:0}h2{page-break-after:avoid}.box,table{page-break-inside:avoid}nav{display:none}}
+</style></head><body>
+<header><h1>MixPack Muhasebe</h1><p>Kullanım Kılavuzu · Sürüm 1.0 · Çevrimdışı stok, cari, fatura ve muhasebe programı</p></header>
+<main>
+<nav><h2 style="margin-top:20px">İçindekiler</h2><ol>
+<li><a href="#kurulum">Kurulum ve ilk açılış</a></li><li><a href="#ayar">İlk ayarlar (bir kerelik)</a></li><li><a href="#satis">Satış faturası</a></li><li><a href="#alis">Alış faturası</a></li>
+<li><a href="#tahsilat">Tahsilat ve ödemeler</a></li><li><a href="#duzelt">Fatura düzeltme, kopyalama, iptal</a></li><li><a href="#gider">Giderler, kasa ve banka</a></li><li><a href="#stok">Stoklar</a></li>
+<li><a href="#rapor">Raporlar ve Excel</a></li><li><a href="#qr">Ödeme QR kodu</a></li><li><a href="#yil">Yıl sonu: yeni yıl açma</a></li><li><a href="#yedek">Yedekleme ve geri yükleme</a></li>
+<li><a href="#efatura">e-Fatura hazırlığı (2028)</a></li><li><a href="#sss">Sık sorulanlar ve sorun giderme</a></li></ol></nav>
+
+<h2 id="kurulum">1. Kurulum ve ilk açılış</h2>
+<ol>
+<li><b>MixPack_Surum</b> klasörünü kalıcı bir yere kopyalayın: örneğin <code>C:\MixPack</code> ya da <i>Belgelerim</i>. <b>"Program Files" altına koymayın</b>; orada program verileri kaydedemez.</li>
+<li>İsterseniz <code>Masaustune_kisayol_olustur.bat</code> dosyasına çift tıklayıp masaüstüne kısayol oluşturun.</li>
+<li><code>MixPack.exe</code> dosyasına çift tıklayın. İlk açılışta bulunduğunuz yıl için <code>mixpack_2026.db</code> gibi bir veri dosyası oluşur.</li>
+<li>Windows "Bilinmeyen yayıncı" uyarısı verirse: <b>Ek bilgi → Yine de çalıştır</b> deyin (program imzasızdır, internete bağlanmaz).</li>
+</ol>
+<div class="box"><b>Tüm verileriniz</b> programın bulunduğu klasördeki <code>mixpack_YYYY.db</code> dosyalarındadır (her yıl ayrı dosya). Başka bilgisayara taşımak için program kapalıyken bu dosyaları yeni klasöre kopyalamanız yeterlidir. Hangi klasörde çalıştığınızı <b>Ayarlar → Hakkında…</b> penceresinde görürsünüz.</div>
+<p>Program tek pencere ve solda menüden oluşur: Ana ekran, Satış faturaları, Alış faturaları, Müşteriler, Tedarikçiler, Stoklar, Kasa, Banka, Giderler, Raporlar, Ayarlar. Üstteki renkli düğmeler o sayfanın işlemleridir; <b>mavi = yeni kayıt, yeşil = olumlu işlem (tahsilat/yazdır), turuncu = düzelt, kırmızı = iptal</b>. Bir satıra çift tıklayınca ayrıntısı açılır. Her listenin sağ üstündeki <b>Ara</b> kutusu yazdıkça süzer (Türkçe harflere ve büyük/küçük harfe duyarlı değildir).</p>
+
+<h2 id="ayar">2. İlk ayarlar (bir kerelik)</h2>
+<h3>2.1 Firma bilgileri — <small>Ayarlar → Firma bilgileri…</small></h3>
+<p>Faturada görünür; <b>eksiksiz doldurun</b>: firma adı, adres (sokak, PLZ, şehir), <b>Steuernummer</b> ve/veya <b>USt-IdNr.</b>, telefon, e-posta, <b>IBAN</b> ve BIC, iletişim kişisi, Handelsregister (GmbH ise) ve Geschäftsführer, varsayılan vade (gün), isterseniz fatura alt notu. Yasal faturanın zorunlu bilgileri buradan gelir.</p>
+<h3>2.2 Açılış bakiyeleri — <small>Ayarlar → Açılış kasa/banka…</small></h3><p>Programı kullanmaya başladığınız günkü kasa ve banka bakiyelerini girin.</p>
+<h3>2.3 Otomatik yedek — <small>Ayarlar → Otomatik yedek…</small></h3><p>Yedek klasörünü seçin; mümkünse bilgisayarın dışındaki bir yer (USB bellek, harici disk, OneDrive). Ayrıntı: <a href="#yedek">Bölüm 12</a>.</p>
+<h3>2.4 Ürünler — <small>Stoklar → ＋ Yeni ürün</small></h3>
+<ul><li><b>Alış ve satış fiyatları KDV HARİÇ (net)</b> girilir.</li><li>KDV: sebze/meyve için <b>%7</b> (varsayılan), diğer ürünler için <b>%19</b>. Siz değiştirmedikçe %7 kalır.</li><li>Birim: kg, adet, kasa, paket. <b>Minimum stok</b> girerseniz stok bu seviyenin altına inince "KRİTİK" olarak işaretlenir.</li><li>Elinizde zaten stok varsa <b>Açılış stoku</b> ve birim maliyeti girin.</li></ul>
+<h3>2.5 Müşteriler ve tedarikçiler — <small>Müşteriler → ＋ Yeni müşteri</small></h3>
+<p>Ad, firma, <b>müşteri tipi</b> (işletme / özel kişi), sokak, PLZ, şehir, e-posta, USt-IdNr., vade günü, IBAN vb. Hepsini baştan doldurmak zorunda değilsiniz. <b>Müşteriler</b> sayfasındaki <b>E-fatura</b> sütunu "Hazır / Eksik (n) / Gerekmez" gösterir; <span class="btn">E-fatura eksikleri</span> düğmesi doldurulacak işletme müşterilerini listeler (bkz. <a href="#efatura">Bölüm 13</a>).</p>
+
+<h2 id="satis">3. Satış faturası</h2>
+<ol>
+<li><b>Satış faturaları → <span class="btn b1">＋ Yeni fatura</span></b>.</li>
+<li>Tarih, müşteri (listede yoksa <span class="btn">＋ Yeni müşteri</span>), fatura no (boş bırakırsanız <b>otomatik</b>: <code>YY-AA-NN</code>, örn. <code>26-11-01</code>; her ay sıfırlanır).</li>
+<li><b>Ödeme durumu</b>: <i>ÖDENMEDİ</i> = açık fatura, müşterinin cari hesabına borç yazılır. <i>ÖDENDİ</i> = kapalı fatura, tutar kasaya (nakit) ya da bankaya işlenir; müşteriye borç yazılmaz ama satış raporunda görünür.</li>
+<li><b>Fiyat girişi</b>: "KDV hariç (net)" varsayılandır. Özel kişi seçince otomatik "KDV dahil (brüt)" olur. İlk satırı ekledikten sonra mod değiştirilemez.</li>
+<li>Ürünü seçin → fiyat ve KDV otomatik gelir (değiştirebilirsiniz) → miktarı yazın → <span class="btn b1">＋ Satırı ekle</span> (ya da Enter). Satırlar altta birikir; yanlış satırı seçip <span class="btn b3">Seçili satırı sil</span>.</li>
+<li>Altta KDV oranlarına göre döküm ve büyük toplam canlı görünür. <span class="btn b2">✔ Faturayı kaydet</span> ile kaydedin.</li>
+<li>Program "yazdırma sayfası açılsın mı?" diye sorar → <b>Evet</b> deyin; fatura tarayıcıda açılır. <kbd>Ctrl</kbd>+<kbd>P</kbd> ile <b>yazdırın</b> ya da yazıcı olarak <b>"PDF olarak kaydet"</b> seçin. Sonradan da: faturayı seçin → <span class="btn b2">🖨 Yazdır / PDF</span>.</li>
+</ol>
+<div class="box ok"><b>Stok kendiliğinden düşer.</b> Stok yetmiyorsa program uyarır (Ayarlar'dan engellenebilir). Fatura kaydedilince cari, kasa/banka ve raporlar da kendiliğinden güncellenir; aynı bilgiyi birden fazla yere yazmazsınız.</div>
+
+<h2 id="alis">4. Alış faturası</h2>
+<p><b>Alış faturaları → ＋ Yeni fatura</b>. Satıştan farkı: tedarikçinin <b>kendi fatura numarasını</b> yazarsınız (zorunlu). Kaydedince <b>stok artar</b>; ödenmediyse tedarikçiye borcunuz yazılır (Tedarikçiler sayfasında görünür), ödendiyse kasadan/bankadan çıkış işlenir. Kâr, alış faturalarından hesaplanan <b>ortalama maliyet</b> yöntemiyle bulunur; ürün kartındaki fiyatlar yalnızca fatura penceresinde <i>önerilen</i> varsayılan fiyatlardır, her satırda değiştirebilirsiniz.</p>
+
+<h2 id="tahsilat">5. Tahsilat ve ödemeler</h2>
+<ul>
+<li><b>Müşteriler</b> sayfasında müşteriyi seçip <span class="btn b2">Tahsilat al</span>: tutar (boşsa tüm borç), nakit/banka, tarih. <b>Kısmi tahsilat</b> desteklenir; kalan borç hesaplanır.</li>
+<li>Aynı gün, aynı tutar ve yöntemle ikinci bir kayıt girmeye çalışırsanız program <b>çift kayıt uyarısı</b> verir.</li>
+<li>Tedarikçilere ödeme: <b>Tedarikçiler</b> → <span class="btn b2">Ödeme yap</span>.</li>
+<li>Yanlış girilen tahsilat/ödeme: <span class="btn b3">Tahsilat iptali</span> (silinmez, iptal edilir; bakiye geri yüklenir).</li>
+<li><span class="btn">📄 Hesap ekstresi</span>: müşterinin tarih tarih borç/alacak dökümü; <b>Yazdır / PDF</b> ile çıktısını alırsınız.</li>
+</ul>
+
+<h2 id="duzelt">6. Fatura düzeltme, kopyalama, iptal</h2>
+<p>Kayıtlı bir fatura <b>değiştirilemez ve silinemez</b> (yasal gereklilik). Bunun yerine:</p>
+<table><tr><th>Düğme</th><th>Ne yapar</th></tr>
+<tr><td><span class="btn b4">Düzelt</span></td><td>Faturanın bilgileri dolu gelir; yanlış olanı düzeltirsiniz. <b>Kaydedince eski fatura iptal edilir, yenisi kaydedilir</b> (tek işlemde). Vazgeçerseniz eski fatura aynen kalır. Satışta yeni fatura bir sonraki numarayı alır (iptal edilen numara arşivde kalır, yeniden kullanılmaz). Alışta tedarikçi numarasına <code>-D</code> eklenir.</td></tr>
+<tr><td><span class="btn">Kopyala</span></td><td>Aynı bilgilerle yeni fatura açar, eskisine dokunmaz (tekrarlayan faturalar için).</td></tr>
+<tr><td><span class="btn b3">İptal et</span></td><td>Neden yazarak iptal eder; stok, cari ve kasa/banka etkisi geri alınır, kayıt arşivde kalır (listede <b>İPTAL</b> görünür).</td></tr></table>
+<p>Tüm iptaller ve düzeltmeler <b>Raporlar → İşlem geçmişi</b> bölümünde izlenir.</p>
+
+<h2 id="gider">7. Giderler, kasa ve banka</h2>
+<ul><li><b>Giderler → ＋ Yeni gider</b>: kategori (Mazot, Araç, Kira, Telefon, Bakım, Sigorta, Vergi, Diğer), açıklama, tutar, nakit/banka. Seçtiğiniz kasa ya da bankadan çıkış olarak işlenir.</li>
+<li><b>Kasa</b> ve <b>Banka</b> sayfaları: bakiye, toplam giriş/çıkış ve tüm hareketler (ödenmiş faturalar, tahsilatlar, ödemeler, giderler). Banka modülü yalnızca <b>işletme içi takiptir</b>; bankanıza bağlanmaz.</li></ul>
+
+<h2 id="stok">8. Stoklar</h2>
+<ul><li>Liste: stok, minimum, durum (<b>KRİTİK</b>, <b>STOK YOK</b>) ve fiyatlar. <span class="btn">Hareketler</span>: ürünün tüm alış/satışları ve kalan stok.</li>
+<li><span class="btn">Tarih itibarıyla stok…</span>: geçmiş bir tarihte elde ne kadar mal olduğunu gösterir. <span class="btn">Dönem stok raporu…</span>: dönem başı stok, alınan, satılan, dönem sonu.</li></ul>
+
+<h2 id="rapor">9. Raporlar ve Excel</h2>
+<ul><li><b>Özet ve kâr</b>: seçtiğiniz dönem için satış, alış, gider, tahsilat ve <b>kâr</b>. Kâr; KDV hariç net ciro − satılan malın maliyeti (ortalama maliyet) = brüt kâr; brüt kâr − giderler = sonuç şeklinde ayrı gösterilir (ciro kâr değildir).</li>
+<li>Ürünler, Müşteriler, Satış dağılımı (günlük/haftalık/aylık), <b>Yıl karşılaştırma</b>, İşlem geçmişi.</li>
+<li><span class="btn">Dönem seç…</span> ile bugün/hafta/ay/geçen ay/tüm yıl/iki tarih arası. <span class="btn">Excel/CSV…</span> ile dışa aktarın (Excel'de açılır; muhasebecinize gönderebilirsiniz).</li></ul>
+
+<h2 id="qr">10. Ödeme QR kodu</h2>
+<p>Ödenmemiş satış faturalarında sağ altta bir <b>QR kod</b> basılır. Müşteri bunu banka uygulamasıyla okutunca alıcı adı, IBAN, tutar ve açıklama (<code>Rechnung 26-11-01</code>) otomatik dolar; yalnızca onaylar. Bu kod yalnızca ödeme kolaylığıdır, <b>e-fatura yerine geçmez</b>.</p>
+<ul><li>Basılması için Firma bilgilerinde <b>geçerli bir SEPA IBAN</b> olmalı (AB/AEA dışı ülkelerde ayrıca BIC). Basılamıyorsa program yazdırırken nedenini söyler.</li><li>Ödenmiş faturaya basılmaz. Ayarlar → Firma bilgileri'nden kapatılabilir.</li></ul>
+
+<h2 id="yil">11. Yıl sonu: yeni yıl açma</h2>
+<ol><li><b>Ayarlar → Yeni yıl aç…</b>, yılı yazın. Devredilecekleri seçin: müşteri/tedarikçi kartları, cari borç/alacak bakiyeleri, ürün kartları, yıl sonu stokları (ortalama maliyetle). Kasa ve banka bakiyesi de devredilir.</li>
+<li>Yeni yılda fatura numaraları <code>27-01-01</code>'den başlar. <b>Eski yıl silinmez</b>, arşiv olarak durur.</li>
+<li>Eski yıla bakmak için <b>Ayarlar → Yıl değiştir…</b>; yıllar arası karşılaştırma için Raporlar → Yıl karşılaştırma.</li></ol>
+
+<h2 id="yedek">12. Yedekleme ve geri yükleme</h2>
+<div class="box warn"><b>Verilerinizin güvenliği yedeğe bağlıdır.</b> Bilgisayar bozulursa ya da çalınırsa yedeği olmayan veri kaybolur. Yedek klasörünü mümkünse bilgisayarın dışında (USB, harici disk, OneDrive) tutun.</div>
+<ul>
+<li><b>Otomatik yedek</b> (varsayılan açık): program kapanırken, <b>veri değişmişse</b> sessizce yedek alır; yedekler seçtiğiniz klasörde <code>otomatik</code> alt klasörüne yazılır, son 10 tanesi saklanır. Alınamazsa (USB takılı değil) kapanırken uyarır. Ayarlar → Otomatik yedek… ile klasör, sayı ve açık/kapalı ayarlanır.</li>
+<li><b>Elle yedek</b>: Ayarlar → 💾 Yedek al…, klasörü yazın (örn. <code>E:\yedek</code>).</li>
+<li><b>Geri yükleme</b>: Ayarlar → Yedekten geri yükle…, yedek dosyasının tam yolunu yazın (örn. <code>E:\yedek\otomatik\mixpack_2026_20261101_183000_a00000123.db</code>). <b>Açık olan yılın</b> verisi bu yedekle değiştirilir (önceki hali <code>.oncesi</code> dosyasına kopyalanır). Başka yıla geri yüklemek için önce <i>Yıl değiştir</i> ile o yılı açın.</li>
+<li><b>Bilgisayar değişimi</b>: eski bilgisayarda yedek alın, yeni bilgisayarda programı kurun, <code>mixpack_YYYY.db</code> dosyalarını (ya da yedekleri) program klasörüne kopyalayın.</li></ul>
+
+<h2 id="efatura">13. e-Fatura hazırlığı (2028)</h2>
+<p>Cirosu 800.000 € altındaki işletmeler için <b>2027 sonuna kadar kâğıt/PDF fatura</b> geçerlidir; <b>1 Ocak 2028'den itibaren</b> işletmeler arası (B2B) faturalar e-fatura (XRechnung/ZUGFeRD) olmalıdır. Özel kişilere kesilen faturalar kapsam dışıdır. Kendi durumunuzu vergi danışmanınıza teyit ettirin.</p>
+<p>Hazırlık için: <b>Müşteriler → E-fatura eksikleri</b> listesindeki işletme müşterilerinin kartlarını yavaş yavaş tamamlayın (sokak, PLZ, şehir, e-posta, USt-IdNr. ya da Steuernummer). Program XML e-fatura çıktısı için ayrıca güncellenecektir.</p>
+
+<h2 id="sss">14. Sık sorulanlar ve sorun giderme</h2>
+<table>
+<tr><th>Sorun</th><th>Çözüm</th></tr>
+<tr><td>"MixPack zaten açık" diyor</td><td>Program bir kez açılabilir; görev çubuğuna bakın. Kapanmışsa bilgisayarı yeniden başlatın.</td></tr>
+<tr><td>"Klasöre yazılamıyor" diyor</td><td>Programı <code>C:\MixPack</code> ya da Belgelerim gibi yazılabilir bir yere taşıyın; "Program Files" altında çalıştırmayın.</td></tr>
+<tr><td>"Veritabanı açılamadı"</td><td>Dosya başka bir programda açık (OneDrive eşitliyor olabilir) ya da bozuk olabilir. Programı kapatıp yeniden açın; olmazsa Ayarlar → Yedekten geri yükle… ile en son yedeği yükleyin.</td></tr>
+<tr><td>Fatura numarası "zaten kullanılmış" diyor</td><td>İptal edilmiş faturaların numarası da kullanılmış sayılır (yasal numara zinciri). Boş bırakıp otomatik numara aldırın.</td></tr>
+<tr><td>Yanlış bir faturayı sildim sanıyorum</td><td>Fatura silinemez; <b>İPTAL</b> olarak listede durur. Raporlar → İşlem geçmişi'nde izini görürsünüz.</td></tr>
+<tr><td>Fatura sayfası açılmıyor</td><td>Faturalar varsayılan tarayıcıda açılır; program klasöründeki <code>fatura_….html</code> dosyasına çift tıklayarak da açabilirsiniz.</td></tr>
+<tr><td>Stok negatife düştü</td><td>Alış faturasını girmeden satış yapmışsınızdır; alış faturasını girince stok düzelir. Engellemek için Ayarlar → Negatif stok izni.</td></tr>
+<tr><td>QR kod basılmadı</td><td>Yazdırırken çıkan mesajı okuyun (IBAN geçersiz, BIC eksik vb.). Ödenmiş faturada QR basılmaz.</td></tr>
+<tr><td>Excel dosyasında Türkçe karakter bozuk</td><td>CSV'yi Excel'e çift tıklayarak açın (UTF-8 işaretlidir). Ayırıcı noktalı virgüldür.</td></tr>
+</table>
+
+<h2>15. Bilmeniz gereken kurallar</h2>
+<ul><li>Faturalar, tahsilatlar, giderler <b>silinmez ve değiştirilmez; iptal edilir</b>. Bu hem yasal gerekliliktir hem verinizi korur.</li>
+<li>Fatura numaraları ardışık ve benzersizdir; her ay sıfırlanır (<code>YY-AA-NN</code>).</li>
+<li>Kâr = net ciro − satılan malın maliyeti − giderler. Ciro kâr değildir; raporlar bunları ayrı gösterir.</li>
+<li>Ters vergilendirme (reverse charge), vergi muafiyeti metinleri ve Kleinunternehmer (§ 19) fatura metni <b>bu sürümde yoktur</b>. Böyle faturalarınız varsa vergi danışmanınızla görüşün.</li>
+<li>Bu program hukuki ya da vergi danışmanlığı değildir; fatura şablonunu ve ayarlarınızı Steuernummer'ınızı veren vergi danışmanınıza kontrol ettirin.</li></ul>
+<p style="margin-top:40px;color:#566175;font-size:13px">MixPack Muhasebe 1.0 · MIT lisansı · Veritabanı: SQLite (kamu malı). QR Code, DENSO WAVE INCORPORATED'in tescilli markasıdır.</p>
+</main></body></html>

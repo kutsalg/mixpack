@@ -1,0 +1,14 @@
+MixPack Muhasebe - Ucuncu taraf bilesenler / Third-party notices
+
+1) SQLite - https://sqlite.org
+   SQLite kamu malidir (public domain); kullanim icin lisans gerekmez. Programa "amalgamation" kaynak dosyasi (sqlite3.c) olarak derlenerek gomulur.
+
+2) EPC-QR-Code (odeme QR kodu)
+   QR kodu ureticisi ve SEPA IBAN denetimi bu programa ozgu, sifirdan yazilmis kodlardir (mp_qr.h, mp_epc.h; MIT).
+   Uygulanan belirtimler: ISO/IEC 18004 (QR Code) ve European Payments Council EPC069-12 (Quick Response Code: Guidelines to Enable the Data Capture for the Initiation of a SEPA Credit Transfer).
+   SEPA ulke listesi: EPC "List of SEPA Scheme Countries".
+   "QR Code" DENSO WAVE INCORPORATED'in tescilli markasidir. "GiroCode" Alman bankacilik sektorunun urun adidir; bu programda logo kullanilmaz, "EPC-QR-Code" adi kullanilir.
+
+3) Windows API (Win32) - Microsoft. Program yalnizca isletim sisteminin standart bilesenlerini kullanir.
+
+4) Derleyici calisma kitapliklari: GCC / MinGW-w64 (statik baglanir; GCC Runtime Library Exception kapsaminda dagitilabilir).
